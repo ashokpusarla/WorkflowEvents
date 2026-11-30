@@ -2,8 +2,19 @@ name: Events Demo 1
 on: 
   pull_request:
     types: 
-      - opened      
+      - opened
+    branches:
+      - main
+      - dev      
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - dev
+   paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '.github/workflows/**'
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -11,7 +22,12 @@ jobs:
       - name: Output event data
         run: echo "${{ toJSON(github.event) }}"
       - name: Get code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Test code

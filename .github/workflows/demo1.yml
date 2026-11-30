@@ -11,7 +11,7 @@ on:
     branches:
       - main
       - dev
-   paths-ignore:
+    paths-ignore:
       - 'README.md'
       - 'docs/**'
       - '.github/workflows/**'
